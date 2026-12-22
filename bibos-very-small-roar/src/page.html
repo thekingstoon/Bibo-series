@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibo's Very Small Roar</title>
+<meta name="theme-color" content="#140c2a">
+<style>
+@font-face{font-family:'Fredoka One';src:url(data:font/ttf;base64,/*FONT*/) format('truetype');font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;background:#140c2a;color:#fff;font-family:'Fredoka One','Baloo 2','Comic Sans MS',sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+body.idle.playing canvas{cursor:none}
+#fade{position:fixed;inset:0;background:#0b0620;pointer-events:none;opacity:0}
+#title{position:fixed;left:0;right:0;top:8%;text-align:center;pointer-events:none;display:none;padding:0 4vw}
+#title.show{display:block}
+#title b{display:block;font-weight:400;font-size:clamp(28px,6.4vw,84px);line-height:1.05;color:#fff6c9;text-shadow:0 .06em 0 #6a3fb0,0 .12em .3em rgba(40,16,80,.55);-webkit-text-stroke:.11em #3b2560;paint-order:stroke fill}
+#title small{display:block;margin-top:.5em;font-size:clamp(13px,1.9vw,24px);color:#fff;text-shadow:0 2px 0 #3b2560,0 0 14px rgba(40,16,80,.8)}
+#title.end{top:16%}
+#title.end b{font-size:clamp(40px,9vw,120px)}
+#subs{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(92vw,900px);text-align:center;font-size:clamp(15px,2.3vw,28px);line-height:1.35;padding:.3em .8em .34em;border-radius:1.1em;background:rgba(24,12,50,.66);pointer-events:none;transition:bottom .25s}
+#subs:empty{display:none}
+#subs.bibo{color:#ecd2ff}
+#subs.grumbo{color:#ffc894}
+#subs.bibo::before{content:"Bibo  ";color:#c795f5}
+#subs.grumbo::before{content:"Grumbo  ";color:#ff9d4a}
+body.idle.playing #subs{bottom:calc(26px + env(safe-area-inset-bottom))}
+body.nocc #subs{display:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,#line:focus-visible{outline:3px solid #ffe066;outline-offset:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:22px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(16,8,36,.82));transition:opacity .35s,transform .35s;visibility:hidden}
+body.ready #bar{visibility:visible}
+body.idle.playing #bar{opacity:0;transform:translateY(16px);pointer-events:none}
+.ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.13)}
+.ic:hover{background:rgba(255,255,255,.26)}
+.ic svg{width:21px;height:21px;fill:currentColor}
+#play .i-pause,body.playing #play .i-play{display:none}
+body.playing #play .i-pause{display:block}
+#mute .i-off,body.muted #mute .i-on{display:none}
+body.muted #mute .i-off{display:block}
+#cc{font-size:14px}
+body.nocc #cc{opacity:.45}
+#time{font-size:13px;min-width:82px;text-align:center;font-variant-numeric:tabular-nums;opacity:.9;flex:none}
+#line{position:relative;flex:1;height:34px;cursor:pointer;touch-action:none;min-width:60px}
+#line::before,#fill{content:"";position:absolute;left:0;top:14px;height:7px;border-radius:4px;background:rgba(255,255,255,.25);width:100%}
+#fill{background:linear-gradient(90deg,#c795f5,#ff9d4a,#ffe066);width:0}
+#line i{position:absolute;top:14px;width:3px;height:7px;background:#1d1138}
+#knob{position:absolute;top:9px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(59,37,96,.8);left:0}
+#tip{position:absolute;bottom:34px;transform:translateX(-50%);white-space:nowrap;font-size:13px;padding:4px 10px;border-radius:12px;background:#3b2560;opacity:0;pointer-events:none}
+#line:hover #tip,#line.drag #tip{opacity:1}
+#menu{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(70px + env(safe-area-inset-bottom));max-height:calc(100% - 90px);overflow:auto;display:flex;flex-direction:column;padding:6px;border-radius:18px;background:rgba(40,22,76,.96);z-index:3}
+#menu button{text-align:left;padding:8px 16px;border-radius:12px;font-size:15px}
+#menu button:hover{background:rgba(255,255,255,.14)}
+#menu span{display:inline-block;width:44px;opacity:.6;font-size:13px}
+#reset{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;font-size:14px;padding:8px 14px;border-radius:20px;background:rgba(40,22,76,.82)}
+#poster{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4vh 20px calc(68px + env(safe-area-inset-bottom));background:linear-gradient(rgba(30,12,60,.42),rgba(30,12,60,0) 30%,rgba(30,12,60,0) 70%,rgba(30,12,60,.45))}
+#poster h1{font-weight:400;font-size:clamp(30px,min(6.6vw,11vh),86px);line-height:1.05;color:#fff6c9;-webkit-text-stroke:.12em #3b2560;paint-order:stroke fill;text-shadow:0 .08em 0 #6a3fb0;margin-bottom:auto}
+#poster p{font-size:clamp(13px,1.8vw,20px);padding:6px 16px;border-radius:20px;background:rgba(40,22,76,.82);line-height:1.4;margin-top:clamp(12px,2.5vh,22px)}
+#poster .turn{display:none}
+@media (orientation:portrait) and (max-width:700px){#poster .turn{display:block}}
+#big,#again{width:clamp(72px,min(12vw,20vh),120px);height:clamp(72px,min(12vw,20vh),120px);flex:none;border-radius:50%;background:#ff7fae;box-shadow:0 8px 0 #b8437a,0 14px 34px rgba(20,8,44,.5);display:grid;place-items:center;transition:transform .12s}
+#big:hover,#again:hover{transform:scale(1.06)}
+#big:active,#again:active{transform:translateY(5px);box-shadow:0 3px 0 #b8437a}
+#big:disabled{opacity:.5}
+#big svg,#again svg{width:44%;height:44%;fill:#fff}
+#again{position:fixed;left:50%;top:58%;margin-left:calc(clamp(72px,min(12vw,20vh),120px) / -2)}
+#err{position:fixed;inset:0;display:none;place-items:center;padding:30px;text-align:center}
+body.broken #err{display:grid}
+body.broken #poster,body.broken #bar{display:none}
+@media (max-width:560px){#time{display:none}.ic{width:36px;height:36px}#bar{gap:6px}#full{display:none}}
+@media (max-height:500px){#poster{padding-bottom:calc(58px + env(safe-area-inset-bottom))}#poster p{display:none}#big{width:64px;height:64px}}
+@media (max-height:430px){#subs{bottom:calc(62px + env(safe-area-inset-bottom));font-size:15px}#bar{padding-top:8px;padding-bottom:6px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Animated film: Bibo's Very Small Roar. Drag to look around."></canvas>
+<div id="fade"></div>
+<div id="title"><b></b><small></small></div>
+<div id="subs" aria-live="polite"></div>
+
+<div id="poster">
+  <h1>Bibo's Very Small Roar</h1>
+  <button id="big" aria-label="Play the film" disabled><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .9 1 1.4 1.7.9l10-6.8c.6-.4.6-1.4 0-1.8l-10-6.8C9 3.800 8 4.300 8 5.2z"/></svg></button>
+  <p>A TheKings Toons short &middot; sound on &middot; drag to look around<span class="turn">Turn your phone sideways for the whole picture</span></p>
+</div>
+<button id="again" hidden aria-label="Watch again"><svg viewBox="0 0 24 24"><path d="M12 5V1.5L7 6l5 4.5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+<button id="reset" hidden>&#8634; Reset view</button>
+<div id="menu" hidden></div>
+
+<div id="bar">
+  <button class="ic" id="play" aria-label="Play or pause (space)"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <button class="ic" id="chapters" aria-label="Chapters"><svg viewBox="0 0 24 24"><path d="M3 5h3v3H3zM9 5h12v3H9zM3 10.500h3v3H3zM9 10.500h12v3H9zM3 16h3v3H3zM9 16h12v3H9z"/></svg></button>
+  <span id="time">0:00</span>
+  <div id="line" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0"><div id="fill"></div><div id="knob"></div><div id="tip"></div></div>
+  <button class="ic" id="cc" aria-label="Subtitles (C)" aria-pressed="true">CC</button>
+  <button class="ic" id="mute" aria-label="Sound (M)" aria-pressed="false"><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16.500 12a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 9.400L16.400 8l2.100 2.100L20.600 8 22 9.400 19.900 11.500 22 13.600 20.600 15l-2.100-2.100L16.400 15 15 13.600l2.100-2.100z"/></svg></button>
+  <button class="ic" id="full" aria-label="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+</div>
+<div id="err"></div>
+<script>/*VOICES*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
