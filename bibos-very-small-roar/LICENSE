@@ -1,0 +1,38 @@
+MIT License (Engine, Rigging, Procedural Systems & Build Tooling)
+
+Note on Scope:
+This MIT License applies strictly to the general-purpose software in this
+repository: the WebGL2 rendering and animation code, toon shading and effects,
+procedural geometry and rigging helpers, procedural WebAudio synthesis code,
+the film player and the Node build script.
+
+It does NOT apply to the BIBO'S VERY SMALL ROAR story, screenplay, dialogue,
+subtitles, character names and visual likenesses (including Bibo, Grumbo, the
+Sun and the monsters of Monster Valley), voice lines (`voices/` and the voice
+data embedded in `bibo.html`), promotional artwork (`assets/`), the animated
+TheKings Toons studio intro, its tune and the end credits (`src/studio*.js`),
+or TheKings Toons / BIBO'S VERY SMALL ROAR names, logos, and studio branding. All such
+creative works and trademarks remain Copyright (c) 2026 TheKings Toons, All
+Rights Reserved — see LICENSE-ASSETS.md for details.
+
+-------------------------------------------------------------------------------
+
+Copyright (c) 2026 TheKings Toons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated engine/tooling files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice, the scope notice above, and this permission notice
+shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
