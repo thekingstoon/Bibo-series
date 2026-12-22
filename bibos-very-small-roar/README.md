@@ -1,8 +1,8 @@
 # BIBO'S VERY SMALL ROAR
 
-[![BIBO'S VERY SMALL ROAR — 3D Animated Short by TheKings Toons](assets/bibo-thumbnail-1920x1080.jpg)](https://thekingstoon.github.io/bibos-very-small-roar/)
+[![BIBO'S VERY SMALL ROAR — 3D Animated Short by TheKings Toons](assets/bibo-thumbnail-1920x1080.jpg)](https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/)
 
-[**🎮 Run Interactive 3D Film in Browser**](https://thekingstoon.github.io/bibos-very-small-roar/bibo.html) · [**🔥 Showcase Page**](https://thekingstoon.github.io/bibos-very-small-roar/) · [**🚪 Watch THE LEGEND OF AJAX (Film II)**](https://www.youtube.com/watch?v=GRC8pOPCvtQ) · [**🐾 Watch MANTHER (Film I)**](https://www.youtube.com/watch?v=mTYBWR33YmQ) · [**X (@thekingstoons)**](https://x.com/thekingstoons)
+[**🎮 Run Interactive 3D Film in Browser**](https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/bibo.html) · [**🔥 Showcase Page**](https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/) · [**🚪 Watch THE LEGEND OF AJAX (Film II)**](https://www.youtube.com/watch?v=GRC8pOPCvtQ) · [**🐾 Watch MANTHER (Film I)**](https://www.youtube.com/watch?v=mTYBWR33YmQ) · [**X (@thekingstoons)**](https://x.com/thekingstoons)
 
 ---
 
@@ -47,13 +47,14 @@ bibos-very-small-roar/
 ## Quickstart
 
 ### 1. Watch in 3D (Zero Install)
-Open **`bibo.html`** in a desktop or mobile browser with WebGL2 (or launch the [hosted build](https://thekingstoon.github.io/bibos-very-small-roar/bibo.html)):
+Open **`bibo.html`** in a desktop or mobile browser with WebGL2 (or launch the [hosted build](https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/bibo.html)):
 - **Space** or **K** plays and pauses, **← / →** jump 5 seconds, and the chapter menu jumps between the studio card, the 8 chapters and the credits.
 - **Drag** to look around, **scroll** or pinch to zoom, and press **R** to return to the director's camera.
 - **C** toggles subtitles, **M** mutes, **F** goes full screen.
 
 ### 2. Rebuild From Source
 ```bash
+cd bibos-very-small-roar
 npm install
 npm run build      # writes bibo.html
 ```

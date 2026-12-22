@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bibo Series | TheKings Toons</title>
+<meta name="description" content="3D animated shorts about Bibo, a very small monster from Monster Valley. Made by TheKings Toons and played live in your browser.">
+<link rel="icon" type="image/png" sizes="64x64" href="bibos-very-small-roar/assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="bibos-very-small-roar/assets/brand/crowned-k-256.png">
+<meta property="og:title" content="The Bibo Series | TheKings Toons">
+<meta property="og:description" content="Every monster has a roar. All Bibo has is a squeak.">
+<meta property="og:image" content="https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/assets/bibo-thumbnail-1920x1080.jpg">
+<meta property="og:url" content="https://thekingstoon.github.io/Bibo-series/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thekingstoons">
+<meta name="theme-color" content="#0e091b">
+<style>
+@font-face { font-family: 'Fredoka One'; src: url('bibos-very-small-roar/vendor/fonts/FredokaOne-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('bibos-very-small-roar/vendor/fonts/Poppins-SemiBold.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  --bg-void: #0b0714;
+  --gold: #ffcf4a;
+  --gold-bright: #ffe68e;
+  --ember: #f27e16;
+  --cream: #faf0d6;
+  --sand: #dfd3ea;
+  --sand-dim: #a192b4;
+  --line-soft: rgba(250, 240, 214, 0.1);
+  --line-strong: rgba(255, 207, 74, 0.5);
+  --font-comic: 'Fredoka One', Impact, system-ui, sans-serif;
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg-void); -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--sand);
+  background:
+    radial-gradient(1080px 600px at 78% 8%, rgba(242, 126, 22, 0.16), transparent 64%),
+    radial-gradient(920px 560px at 18% 14%, rgba(110, 127, 217, 0.16), transparent 64%),
+    linear-gradient(180deg, #11091f 0%, #150c27 46%, #0b0714 100%);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+.topbar { border-bottom: 1px solid var(--line-soft); background: rgba(11, 7, 20, 0.84); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; padding-bottom: 11px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand img:first-child { width: 40px; border-radius: 10px; border: 1.5px solid var(--line-strong); }
+.brand img:last-child { width: 87px; }
+
+.intro { padding: 56px 0 44px; }
+h1 {
+  font: 400 clamp(42px, 7.4vw, 82px)/1.05 var(--font-comic);
+  color: var(--gold-bright);
+  -webkit-text-stroke: 0.13em #46259a;
+  paint-order: stroke fill;
+}
+.intro p { margin-top: 18px; max-width: 600px; font-size: 18px; }
+h2 { font: 600 26px/1.25 var(--font-heading); color: var(--cream); margin-bottom: 22px; }
+
+.episode { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 42px; align-items: center; }
+.episode + .episode { margin-top: 56px; }
+.frame { position: relative; display: block; border: 2.5px solid var(--cream); border-radius: 16px; overflow: hidden; box-shadow: 8px 8px 0 #080412, 0 28px 75px rgba(0, 0, 0, 0.6); }
+.frame svg {
+  position: absolute; right: 4%; bottom: 7%; width: clamp(46px, 11%, 72px); height: auto; aspect-ratio: 1; padding: 3% 2.7% 3% 3.3%;
+  border-radius: 50%; background: var(--gold); border: 3px solid #0e071a; fill: #160902; transition: transform 0.16s ease;
+}
+.frame:hover svg { transform: scale(1.08); }
+.kicker { font: 11.5px/1.5 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+h3 { font: 600 28px/1.2 var(--font-heading); color: var(--cream); margin: 8px 0 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn {
+  padding: 11px 16px; border-radius: 11px; font: 600 13px/1.4 var(--font-heading); color: var(--cream);
+  background: rgba(110, 127, 217, 0.22); border: 1.5px solid rgba(145, 162, 248, 0.45); transition: border-color 0.16s ease;
+}
+.btn:hover { border-color: var(--gold); }
+.btn.gold { color: #160902; background: linear-gradient(135deg, var(--gold-bright), var(--gold) 48%, var(--ember)); border-color: #0e071a; }
+
+.films { margin-top: 76px; padding: 56px 0 72px; border-top: 1px solid var(--line-soft); }
+.films ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.films li { display: flex; flex-direction: column; padding: 22px 24px; border-radius: 16px; border: 1.5px solid var(--line-soft); background: linear-gradient(135deg, rgba(42, 23, 72, 0.85), rgba(22, 12, 38, 0.95)); }
+.films h3 { font-size: 18px; margin: 6px 0; }
+.films li p:not(.kicker) { font-size: 14px; }
+.films .actions { margin-top: auto; padding-top: 18px; }
+.films .btn { padding: 8px 13px; font-size: 12.5px; }
+
+footer { border-top: 1px solid var(--line-soft); padding: 24px 0 34px; font-size: 13px; color: var(--sand-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; }
+footer nav { display: flex; gap: 18px; }
+footer nav a:hover { color: var(--gold-bright); }
+
+@media (max-width: 900px) {
+  .episode, .films ul { grid-template-columns: 1fr; }
+  .episode { gap: 26px; }
+  .intro { padding: 38px 0 32px; }
+}
+@media (max-width: 520px) { .wrap { padding: 0 18px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TheKings Toons, the Bibo series"><img src="bibos-very-small-roar/assets/brand/crowned-k-256.png" width="256" height="256" alt=""><img src="bibos-very-small-roar/assets/brand/thekings-toons-3d-logo.png" width="695" height="289" alt=""></a>
+    <a class="btn" href="https://github.com/thekingstoon/Bibo-series" target="_blank" rel="noopener">Source</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>The Bibo Series</h1>
+    <p>3D animated shorts from Monster Valley, where every monster has a roar and all Bibo has is a squeak.</p>
+  </div>
+
+  <section aria-labelledby="episodes">
+    <h2 id="episodes">Episodes</h2>
+
+    <!-- One <article class="episode"> per film. To add the next film, copy this block and change its folder, picture and words. -->
+    <article class="episode">
+      <a class="frame" href="bibos-very-small-roar/bibo.html" aria-label="Play Bibo's Very Small Roar">
+        <img src="bibos-very-small-roar/assets/bibo-thumbnail-1920x1080.jpg" width="1920" height="1080" alt="Bibo waves from the top of Grumbo's head while the Sun smiles down at them">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 1v22l19-11z"/></svg>
+      </a>
+      <div>
+        <p class="kicker">Episode 1 &middot; 5m 23s &middot; All ages</p>
+        <h3>Bibo&rsquo;s Very Small Roar</h3>
+        <p>In Monster Valley every monster has a roar. All Bibo has is a squeak. Then one morning the Sun does not get up: her big cousin Grumbo roars at him, the whole valley roars at him, and he only burrows deeper. So Bibo goes up the mountain to try something gentler.</p>
+        <div class="actions"><a class="btn gold" href="bibos-very-small-roar/bibo.html">Play the film</a><a class="btn" href="bibos-very-small-roar/">Chapters &amp; cast</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="films" aria-labelledby="films">
+    <h2 id="films">TheKings Toons films</h2>
+    <ul>
+      <li>
+        <p class="kicker">Film I</p>
+        <h3>MANTHER</h3>
+        <p>The monkey who became a panther. Our 21-minute debut 3D animated film.</p>
+        <div class="actions"><a class="btn" href="https://www.youtube.com/watch?v=mTYBWR33YmQ" target="_blank" rel="noopener">Watch on YouTube &nearr;</a><a class="btn" href="https://thekingstoon.github.io/manther/">3D Showcase</a></div>
+      </li>
+      <li>
+        <p class="kicker">Film II</p>
+        <h3>THE LEGEND OF AJAX</h3>
+        <p>A 5&frac12;-minute comic-book 3D short: one gatekeeper, one rope bridge.</p>
+        <div class="actions"><a class="btn" href="https://www.youtube.com/watch?v=GRC8pOPCvtQ" target="_blank" rel="noopener">Watch on YouTube &nearr;</a><a class="btn" href="https://thekingstoon.github.io/the-legend-of-ajax/">3D Showcase</a></div>
+      </li>
+      <li>
+        <p class="kicker">Film III</p>
+        <h3>BIBO&rsquo;S VERY SMALL ROAR</h3>
+        <p>A 5-minute 3D short: one very small monster, one Sun who will not get up.</p>
+        <div class="actions"><a class="btn" href="bibos-very-small-roar/bibo.html">Play the film</a><a class="btn" href="bibos-very-small-roar/">3D Showcase</a></div>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Created &amp; directed by TheKings Toons &middot; Story, cast &amp; voices &copy; 2026 All Rights Reserved</div>
+    <nav aria-label="TheKings Toons elsewhere"><a href="https://www.youtube.com/@thekingstoons" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/thekingstoons" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@thekingstoons" target="_blank" rel="noopener">TikTok</a><a href="https://github.com/thekingstoon" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+</body>
+</html>

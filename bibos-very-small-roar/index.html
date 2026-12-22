@@ -9,8 +9,8 @@
 <link rel="apple-touch-icon" href="assets/brand/crowned-k-256.png">
 <meta property="og:title" content="BIBO'S VERY SMALL ROAR | TheKings Toons">
 <meta property="og:description" content="Every monster has a roar. All Bibo has is a squeak.">
-<meta property="og:image" content="https://thekingstoon.github.io/bibos-very-small-roar/assets/bibo-thumbnail-1920x1080.jpg">
-<meta property="og:url" content="https://thekingstoon.github.io/bibos-very-small-roar/">
+<meta property="og:image" content="https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/assets/bibo-thumbnail-1920x1080.jpg">
+<meta property="og:url" content="https://thekingstoon.github.io/Bibo-series/bibos-very-small-roar/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@thekingstoons">
@@ -1124,7 +1124,7 @@ kbd {
       <a href="https://thekingstoon.github.io/the-legend-of-ajax/" target="_blank" rel="noopener">Ajax &nearr;</a>
     </nav>
     <div class="nav-cta">
-      <a class="icon-btn" href="https://github.com/thekingstoon/bibos-very-small-roar" target="_blank" rel="noopener"><span>Source</span></a>
+      <a class="icon-btn" href="https://github.com/thekingstoon/Bibo-series/tree/main/bibos-very-small-roar" target="_blank" rel="noopener"><span>Source</span></a>
       <a class="icon-btn primary" href="bibo.html"><span>Launch 3D Film</span></a>
     </div>
   </div>
@@ -1250,8 +1250,8 @@ kbd {
         <div>
           <div class="cli-card">
             <div class="cli-head"><div class="cli-title">Build From Source</div><button class="copy-btn" id="copyBtn" type="button">Copy</button></div>
-            <pre class="cli-pre">git clone https://github.com/thekingstoon/bibos-very-small-roar.git
-cd bibos-very-small-roar
+            <pre class="cli-pre">git clone https://github.com/thekingstoon/Bibo-series.git
+cd Bibo-series/bibos-very-small-roar
 npm install
 npm run build</pre>
             <p class="cli-note">Outputs a single <strong>1.7 MB</strong> offline-ready <code>bibo.html</code>.</p>
@@ -1276,7 +1276,7 @@ npm run build</pre>
             <li>&#10003;<span>Keyframe tracks, posing &amp; camera (<code>src/lib.js</code>, <code>src/main.js</code>)</span></li>
             <li>&#10003;<span>WebAudio synthesis &amp; build script (<code>src/audio.js</code>, <code>build.mjs</code>)</span></li>
           </ul>
-          <div class="lic-foot">Read software license: <a href="LICENSE">LICENSE &nearr;</a></div>
+          <div class="lic-foot">Read software license: <a href="https://github.com/thekingstoon/Bibo-series/blob/main/bibos-very-small-roar/LICENSE">LICENSE &nearr;</a></div>
         </div>
         <div class="lic-card reserved">
           <span class="lic-badge gold">All Rights Reserved &copy; 2026</span><h3 class="lic-title">Story, Cast, Voices &amp; Studio Identity</h3>
@@ -1286,7 +1286,7 @@ npm run build</pre>
             <li>&#128274;<span>31 voice lines (<code>voices/</code>), artwork and <strong>TheKings Toons&trade;</strong> marks</span></li>
             <li>&#128274;<span>The studio intro, its tune and the end credits (<code>src/studio*.js</code>)</span></li>
           </ul>
-          <div class="lic-foot">Read asset terms: <a href="LICENSE-ASSETS.md">LICENSE-ASSETS.md &nearr;</a></div>
+          <div class="lic-foot">Read asset terms: <a href="https://github.com/thekingstoon/Bibo-series/blob/main/bibos-very-small-roar/LICENSE-ASSETS.md">LICENSE-ASSETS.md &nearr;</a></div>
         </div>
       </div>
     </div>
@@ -1320,7 +1320,7 @@ npm run build</pre>
   }));
   const copy = $('copyBtn');
   copy.addEventListener('click', () => {
-    if (navigator.clipboard) navigator.clipboard.writeText("git clone https://github.com/thekingstoon/bibos-very-small-roar.git\ncd bibos-very-small-roar\nnpm install\nnpm run build").then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1800); });
+    if (navigator.clipboard) navigator.clipboard.writeText("git clone https://github.com/thekingstoon/Bibo-series.git\ncd Bibo-series/bibos-very-small-roar\nnpm install\nnpm run build").then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1800); });
   });
   const canvas = $('embers');
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
