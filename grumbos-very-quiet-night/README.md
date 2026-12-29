@@ -73,7 +73,7 @@ grumbos-very-quiet-night/
 
 There is no build step and no `node_modules`: `grumbo.html` is the film.
 
-The covers are made the same way as Episode 1's: a real frame out of the film, graded for night and vignetted, with the title set in **Fredoka One**, the same outlined cream-on-purple lettering as the series cards, and the **TheKings Toons** lockup bottom-left. Rebuild them from any other frame by compositing over `bibos-very-small-roar/assets/stills/`.
+The covers keep the Episode 1 recipe: art that matches the film's flat cel-shaded look — drawn with stills from *Bibo's Very Small Roar* fed in as the character and style reference — then graded for night, vignetted, and lettered with the title in **Fredoka One** (the same font embedded in `grumbo.html`), outlined cream on purple, with the **TheKings Toons** lockup bottom-left. Swap the art whenever a frame from the new cut is available: the type layer is independent of the picture.
 
 ---
 
