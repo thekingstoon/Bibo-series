@@ -65,12 +65,15 @@ grumbos-very-quiet-night/
 ├── index.html           # Showcase page: chapters, cast, full script, credits
 ├── SCRIPT.md            # 9-chapter screenplay with numbered line tables
 ├── assets/
-│   └── grumbo-thumbnail-1920x1080.jpg
+│   ├── grumbo-thumbnail-1920x1080.jpg          # cover (16:9)
+│   └── grumbo-thumbnail-vertical-1080x1920.jpg # cover (9:16, for socials)
 ├── LICENSE              # MIT — the engine and player
 └── LICENSE-ASSETS.md    # All Rights Reserved — story, characters, voices, artwork
 ```
 
 There is no build step and no `node_modules`: `grumbo.html` is the film.
+
+The covers are made the same way as Episode 1's: a real frame out of the film, graded for night and vignetted, with the title set in **Fredoka One**, the same outlined cream-on-purple lettering as the series cards, and the **TheKings Toons** lockup bottom-left. Rebuild them from any other frame by compositing over `bibos-very-small-roar/assets/stills/`.
 
 ---
 
