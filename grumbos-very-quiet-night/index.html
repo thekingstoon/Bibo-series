@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRUMBO'S VERY QUIET NIGHT | TheKings Toons</title>
+<meta name="description" content="Watch Grumbo's Very Quiet Night, a 9-minute 3D animated short by TheKings Toons, drawn live in WebGL2 inside one HTML file. Episode 2 of the Bibo series.">
+<link rel="icon" type="image/png" sizes="64x64" href="../bibos-very-small-roar/assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="../bibos-very-small-roar/assets/brand/crowned-k-256.png">
+<meta property="og:title" content="GRUMBO'S VERY QUIET NIGHT | TheKings Toons">
+<meta property="og:description" content="Big monsters don't go to bed. Grumbo is in bed.">
+<meta property="og:image" content="https://thekingstoon.github.io/Bibo-series/grumbos-very-quiet-night/assets/grumbo-thumbnail-1920x1080.jpg">
+<meta property="og:url" content="https://thekingstoon.github.io/Bibo-series/grumbos-very-quiet-night/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@thekingstoons">
+<meta name="theme-color" content="#140c2a">
+<style>
+:root {
+  --bg-void: #0b0714;
+  --bg-night: #140c2a;
+  --gold: #ffcf4a;
+  --gold-bright: #ffe68e;
+  --ember: #f27e16;
+  --cream: #faf0d6;
+  --sand: #dfd3ea;
+  --sand-dim: #a192b4;
+  --bibo: #c795f5;
+  --grumbo: #ff9d4a;
+  --line-soft: rgba(250, 240, 214, 0.1);
+  --line-strong: rgba(255, 207, 74, 0.5);
+  --font-comic: 'Fredoka One', Impact, system-ui, sans-serif;
+  --font-heading: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg-void); -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body); line-height: 1.6; color: var(--sand);
+  background:
+    radial-gradient(900px 520px at 82% 4%, rgba(255, 230, 142, 0.12), transparent 62%),
+    radial-gradient(900px 560px at 14% 10%, rgba(110, 127, 217, 0.18), transparent 64%),
+    linear-gradient(180deg, #170d2e 0%, #120a24 44%, #0b0714 100%);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1150px; margin: 0 auto; padding: 0 26px; }
+
+.topbar { border-bottom: 1px solid var(--line-soft); background: rgba(11, 7, 20, 0.82); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(7px); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand img:first-child { width: 38px; border-radius: 9px; border: 1.5px solid var(--line-strong); }
+.brand img:last-child { width: 84px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  padding: 10px 15px; border-radius: 11px; font: 600 13px/1.4 var(--font-heading); color: var(--cream);
+  background: rgba(110, 127, 217, 0.2); border: 1.5px solid rgba(145, 162, 248, 0.42); transition: border-color .16s ease, background .16s ease;
+}
+.btn:hover { border-color: var(--gold); }
+.btn.gold { color: #160902; background: linear-gradient(135deg, var(--gold-bright), var(--gold) 48%, var(--ember)); border-color: #0e071a; }
+
+.hero { padding: 46px 0 10px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.kicker { font: 11.5px/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+h1 { font: 400 clamp(34px, 5.4vw, 62px)/1.03 var(--font-comic); color: var(--gold-bright); -webkit-text-stroke: .11em #3a2170; paint-order: stroke fill; margin: 10px 0 14px; }
+.hero p.lede { font-size: 17px; max-width: 46ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.frame { position: relative; display: block; border: 2.5px solid var(--cream); border-radius: 15px; overflow: hidden; box-shadow: 8px 8px 0 #080412, 0 26px 70px rgba(0,0,0,.62); }
+.frame svg { position: absolute; right: 4%; bottom: 7%; width: clamp(44px, 10%, 66px); height: auto; aspect-ratio: 1; padding: 3% 2.7% 3% 3.3%; border-radius: 50%; background: var(--gold); border: 3px solid #0e071a; fill: #160902; transition: transform .16s ease; }
+.frame:hover svg { transform: scale(1.08); }
+
+.band { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.band div { padding: 14px 16px; border: 1.5px solid var(--line-soft); border-radius: 13px; background: rgba(24, 13, 44, 0.66); }
+.band b { display: block; font: 600 20px/1.2 var(--font-heading); color: var(--cream); }
+.band span { font: 11.5px/1.5 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--sand-dim); }
+
+.section { margin-top: 62px; }
+.section-border { border-top: 1px solid var(--line-soft); padding-top: 48px; }
+h2 { font: 600 clamp(22px, 3vw, 29px)/1.2 var(--font-heading); color: var(--cream); margin-bottom: 6px; }
+.sec-sub { color: var(--sand-dim); font-size: 14.5px; margin-bottom: 24px; max-width: 68ch; }
+
+.chapters { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ch-card a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 19px; border-radius: 14px; border: 1.5px solid var(--line-soft); background: linear-gradient(140deg, rgba(43, 24, 74, .9), rgba(20, 11, 36, .96)); transition: border-color .16s ease, transform .16s ease; }
+.ch-card a:hover { border-color: var(--gold); transform: translateY(-2px); }
+.ch-num { font: 400 26px/1 var(--font-comic); color: var(--gold); }
+.ch-name { font: 600 16.5px/1.3 var(--font-heading); color: var(--cream); }
+.ch-time { font: 11.5px/1.5 var(--font-mono); color: var(--sand-dim); }
+.ch-blurb { margin-top: 8px; font-size: 13.5px; color: var(--sand); }
+
+.cast { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.cast-card { padding: 18px; border-radius: 14px; border: 1.5px solid var(--line-soft); background: rgba(22, 12, 40, .82); border-top: 3px solid var(--who); }
+.cast-name { display: block; font: 600 17px/1.3 var(--font-heading); color: var(--who); }
+.cast-role { display: block; font: 11.5px/1.6 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--sand-dim); }
+.cast-card p { margin-top: 10px; font-size: 13.5px; }
+
+.script-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.script-table caption { text-align: left; color: var(--sand-dim); font-size: 13.5px; padding-bottom: 12px; }
+.script-table th { text-align: left; font: 600 12px/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--gold); padding: 8px 10px; border-bottom: 1px solid var(--line-strong); }
+.script-table td { padding: 7px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.script-table tr:hover td { background: rgba(255, 207, 74, .05); }
+.sc-t { font: 11.5px/1.7 var(--font-mono); color: var(--sand-dim); white-space: nowrap; }
+.sc-who { color: var(--cream); white-space: nowrap; font-size: 13px; }
+
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.notes li { list-style: none; padding: 18px 19px; border-radius: 14px; border: 1.5px solid var(--line-soft); background: rgba(22, 12, 40, .7); }
+.notes b { display: block; font: 600 15.5px/1.4 var(--font-heading); color: var(--cream); margin-bottom: 6px; }
+.notes p { font-size: 13.5px; }
+
+footer { margin-top: 66px; border-top: 1px solid var(--line-soft); padding: 24px 0 38px; font-size: 13px; color: var(--sand-dim); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 26px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+footer nav a:hover { color: var(--gold-bright); }
+
+@media (max-width: 940px) {
+  .hero { grid-template-columns: 1fr; gap: 26px; }
+  .chapters, .cast { grid-template-columns: 1fr 1fr; }
+  .band { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .chapters, .cast, .notes, .band { grid-template-columns: 1fr; }
+  .wrap { padding: 0 17px; }
+  .script-table { font-size: 13px; }
+  .sc-t, .sc-who { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="TheKings Toons, the Bibo series"><img src="../bibos-very-small-roar/assets/brand/crowned-k-256.png" width="256" height="256" alt=""><img src="../bibos-very-small-roar/assets/brand/thekings-toons-3d-logo.png" width="695" height="289" alt=""></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="btn gold" href="grumbo.html">Play the film</a>
+      <a class="btn" href="#chapters">Chapters</a>
+      <a class="btn" href="../">The Bibo Series</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Bibo Series &middot; Episode 2 &middot; 9m 49s &middot; All ages</p>
+      <h1>Grumbo&rsquo;s Very Quiet Night</h1>
+      <p class="lede">Big monsters don&rsquo;t go to bed. Grumbo is in bed. And once the little lights go out, every drip, creak and whistle in Monster Valley turns into something with teeth &mdash; until Bibo takes him out to meet them.</p>
+      <div class="actions">
+        <a class="btn gold" href="grumbo.html">Play the film</a>
+        <a class="btn" href="#script">Read the script</a>
+        <a class="btn" href="SCRIPT.md">SCRIPT.md</a>
+      </div>
+    </div>
+    <a class="frame" href="grumbo.html" aria-label="Play Grumbo's Very Quiet Night">
+      <img src="assets/grumbo-thumbnail-1920x1080.jpg" width="1920" height="1080" alt="Grumbo, a big orange monster, tucked in bed under a starry Monster Valley night while Bibo holds a small lantern">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 1v22l19-11z"/></svg>
+    </a>
+  </section>
+
+  <section class="band" aria-label="Highlights">
+    <div><b>9:49</b><span>Runtime</span></div>
+    <div><b>9</b><span>Chapters</span></div>
+    <div><b>77</b><span>Spoken lines</span></div>
+    <div><b>1 file</b><span>WebGL2, no video</span></div>
+  </section>
+
+  <section id="chapters" class="section">
+    <h2>Chapters</h2>
+    <p class="sec-sub">Every card opens the film at that chapter. The film also has its own chapter menu, subtitles and scrubber in the player bar.</p>
+    <ol class="chapters">
+      <li class="ch-card">
+        <a href="grumbo.html?t=9" aria-label="Play chapter 1, Monster Valley, from 0:09">
+          <span class="ch-num">01</span>
+          <span class="ch-name">Monster Valley</span>
+          <span class="ch-time">0:09 &ndash; 0:41 &middot; 3 lines</span>
+          <span class="ch-blurb">Evening in Monster Valley. The Sun pulls up his blanket, the little lights say goodnight, and Bibo tucks in her neighbours one by one.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=42" aria-label="Play chapter 2, Bedtime, from 0:41">
+          <span class="ch-num">02</span>
+          <span class="ch-name">Bedtime</span>
+          <span class="ch-time">0:41 &ndash; 1:17 &middot; 7 lines</span>
+          <span class="ch-blurb">Grumbo, her big orange cousin, refuses to go to sleep. Big monsters, he says, do not go to bed. He is already in bed.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=78" aria-label="Play chapter 3, Too Quiet, from 1:17">
+          <span class="ch-num">03</span>
+          <span class="ch-name">Too Quiet</span>
+          <span class="ch-time">1:17 &ndash; 3:03 &middot; 18 lines</span>
+          <span class="ch-blurb">The lights go out and the valley gets very, very quiet. A drop of water, an old branch: Grumbo hears everything and knows what none of it is.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=183" aria-label="Play chapter 4, Into the Night, from 3:03">
+          <span class="ch-num">04</span>
+          <span class="ch-name">Into the Night</span>
+          <span class="ch-time">3:03 &ndash; 4:01 &middot; 4 lines</span>
+          <span class="ch-blurb">Bibo&#x27;s idea: stop hiding from the noises and go and meet them. One small lantern, two cousins, and a reed bed that turns out to be a whistly ghost you can play.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=241" aria-label="Play chapter 5, The Giant Shadow, from 4:01">
+          <span class="ch-num">05</span>
+          <span class="ch-name">The Giant Shadow</span>
+          <span class="ch-time">4:01 &ndash; 4:53 &middot; 6 lines</span>
+          <span class="ch-blurb">There is a giant behind Bibo: giant eyes, a giant mouth, giant knees. It is a very small frog, and the lantern did most of the work.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=293" aria-label="Play chapter 6, The Echo Cave, from 4:53">
+          <span class="ch-num">06</span>
+          <span class="ch-name">The Echo Cave</span>
+          <span class="ch-time">4:53 &ndash; 6:12 &middot; 12 lines</span>
+          <span class="ch-blurb">At the edge of the valley something in a cave has a very loud voice. It says hello back, it is bigger than Grumbo, and Bibo&#x27;s squeak shows him why.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=372" aria-label="Play chapter 7, Moon Hill, from 6:12">
+          <span class="ch-num">07</span>
+          <span class="ch-name">Moon Hill</span>
+          <span class="ch-time">6:12 &ndash; 7:33 &middot; 12 lines</span>
+          <span class="ch-blurb">Up on Moon Hill somebody else is still awake. The Moon has been listening to the same noises all along, and offers to keep watch.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=453" aria-label="Play chapter 8, Goodnight, from 7:33">
+          <span class="ch-num">08</span>
+          <span class="ch-name">Goodnight</span>
+          <span class="ch-time">7:33 &ndash; 8:42 &middot; 8 lines</span>
+          <span class="ch-blurb">The walk home, with a goodnight for everyone they met. Grumbo is tucked in with Mister Buttons, and Bibo promises not to tell.</span>
+        </a>
+      </li>
+      <li class="ch-card">
+        <a href="grumbo.html?t=522" aria-label="Play chapter 9, Morning, from 8:42">
+          <span class="ch-num">09</span>
+          <span class="ch-name">Morning</span>
+          <span class="ch-time">8:42 &ndash; 9:33 &middot; 7 lines</span>
+          <span class="ch-blurb">The Sun gets up, Pip crows, Momo roars, the whole valley wakes up. One monster sleeps straight through it.</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <section id="cast" class="section section-border">
+    <h2>Cast</h2>
+    <p class="sec-sub">Four voices, and a valley of monsters who only roar.</p>
+    <ul class="cast">
+      <li class="cast-card" style="--who: #c795f5">
+        <span class="cast-name">Bibo</span>
+        <span class="cast-role">Little cousin</span>
+        <p>Lavender, one gold horn, one squeak. The monster who solved the Sun, and who knows exactly what a scary noise is worth.</p>
+      </li>
+      <li class="cast-card" style="--who: #ff9d4a">
+        <span class="cast-name">Grumbo</span>
+        <span class="cast-role">Big cousin</span>
+        <p>Orange, big cream horns, biggest roar in the valley. Terrified of the dark, and honest about it once somebody asks.</p>
+      </li>
+      <li class="cast-card" style="--who: #ffe68e">
+        <span class="cast-name">The Moon</span>
+        <span class="cast-role">Night watch</span>
+        <p>Up on Moon Hill, awake every night anyway. Hears the same drip, the same reeds, the same frog, and calls them friends.</p>
+      </li>
+      <li class="cast-card" style="--who: #dfd3ea">
+        <span class="cast-name">The Narrator</span>
+        <span class="cast-role">Voice of the valley</span>
+        <p>Tells it the way a bedtime story is told: slowly, and with the lights going out one at a time.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="script" class="section section-border">
+    <h2>The script</h2>
+    <p class="sec-sub">All 77 spoken lines, in film order. Times are film time &mdash; the studio card runs 0:00&ndash;0:09, then the story.</p>
+    <table class="script-table">
+      <caption>GRUMBO'S VERY QUIET NIGHT &mdash; screenplay, as recorded in <code>grumbo.html</code></caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">Line</th></tr></thead>
+      <tbody>
+      <tr><td class="sc-t">0:13</td><td class="sc-who">Narrator</td><td>In Monster Valley, when the Sun pulls up his blanket, it is time for bed.</td></tr>
+      <tr><td class="sc-t">0:20</td><td class="sc-who">Narrator</td><td>And ever since one very small roar woke him up, everybody says goodnight in a very small way.</td></tr>
+      <tr><td class="sc-t">0:37</td><td class="sc-who">Bibo</td><td>Goodnight, Momo. Goodnight, Pip. Goodnight, stars.</td></tr>
+      <tr><td class="sc-t">0:43</td><td class="sc-who">Grumbo</td><td>Goodnight? Ha! Big monsters don&#x27;t go to bed.</td></tr>
+      <tr><td class="sc-t">0:47</td><td class="sc-who">Bibo</td><td>Grumbo, you&#x27;re in bed.</td></tr>
+      <tr><td class="sc-t">0:50</td><td class="sc-who">Grumbo</td><td>I&#x27;m just keeping it warm. I could stay up all night if I wanted to.</td></tr>
+      <tr><td class="sc-t">0:56</td><td class="sc-who">Bibo</td><td>Then you can tell me all about it in the morning.</td></tr>
+      <tr><td class="sc-t">0:58</td><td class="sc-who">Grumbo</td><td>I will! Goodnight. Sleep tight. Don&#x27;t let the anything bite.</td></tr>
+      <tr><td class="sc-t">1:06</td><td class="sc-who">Narrator</td><td>One by one, the little lights went out. And then, it got quiet.</td></tr>
+      <tr><td class="sc-t">1:15</td><td class="sc-who">Narrator</td><td>Very, very quiet.</td></tr>
+      <tr><td class="sc-t">1:22</td><td class="sc-who">Grumbo</td><td>It&#x27;s quiet. Is it supposed to be this quiet?</td></tr>
+      <tr><td class="sc-t">1:28</td><td class="sc-who">Grumbo</td><td>What was that?</td></tr>
+      <tr><td class="sc-t">1:34</td><td class="sc-who">Grumbo</td><td>Who&#x27;s there? Go away!</td></tr>
+      <tr><td class="sc-t">1:39</td><td class="sc-who">Narrator</td><td>It was a drop of water, falling off a leaf.</td></tr>
+      <tr><td class="sc-t">1:47</td><td class="sc-who">Grumbo</td><td>Sorry! Sorry, everyone. It was a very scary drop.</td></tr>
+      <tr><td class="sc-t">1:57</td><td class="sc-who">Grumbo</td><td>Something&#x27;s creaking! Something with very long legs!</td></tr>
+      <tr><td class="sc-t">2:06</td><td class="sc-who">Narrator</td><td>It was a branch.</td></tr>
+      <tr><td class="sc-t">2:08</td><td class="sc-who">Grumbo</td><td>A branch. Yes. I knew that.</td></tr>
+      <tr><td class="sc-t">2:15</td><td class="sc-who">Grumbo</td><td>Did you hear that? It said my name!</td></tr>
+      <tr><td class="sc-t">2:23</td><td class="sc-who">Bibo</td><td>Grumbo? Are you all right?</td></tr>
+      <tr><td class="sc-t">2:25</td><td class="sc-who">Grumbo</td><td>Me? Yes! I&#x27;m just practising my roar. For the morning.</td></tr>
+      <tr><td class="sc-t">2:32</td><td class="sc-who">Bibo</td><td>In the middle of the night?</td></tr>
+      <tr><td class="sc-t">2:35</td><td class="sc-who">Grumbo</td><td>No. I can&#x27;t sleep.</td></tr>
+      <tr><td class="sc-t">2:39</td><td class="sc-who">Grumbo</td><td>Promise you won&#x27;t laugh. When it&#x27;s quiet, I hear every little noise, and I don&#x27;t know what any of them are.</td></tr>
+      <tr><td class="sc-t">2:48</td><td class="sc-who">Bibo</td><td>You can be very big, and still be a little bit scared.</td></tr>
+      <tr><td class="sc-t">2:52</td><td class="sc-who">Bibo</td><td>I know! Let&#x27;s go and meet the noises.</td></tr>
+      <tr><td class="sc-t">2:56</td><td class="sc-who">Grumbo</td><td>Meet them? Can&#x27;t we just shout at them?</td></tr>
+      <tr><td class="sc-t">2:59</td><td class="sc-who">Bibo</td><td>You tried that. Twice.</td></tr>
+      <tr><td class="sc-t">3:04</td><td class="sc-who">Narrator</td><td>So off they went into the night, with one small lantern.</td></tr>
+      <tr><td class="sc-t">3:29</td><td class="sc-who">Grumbo</td><td>Listen! A ghost! A long, thin, whistly ghost!</td></tr>
+      <tr><td class="sc-t">3:34</td><td class="sc-who">Bibo</td><td>It&#x27;s only the wind, blowing through the reeds. Listen. You can play them too.</td></tr>
+      <tr><td class="sc-t">3:53</td><td class="sc-who">Grumbo</td><td>Ha! Did you hear that? Mine is the best ghost!</td></tr>
+      <tr><td class="sc-t">4:10</td><td class="sc-who">Grumbo</td><td>Bibo. Don&#x27;t move. There is a giant behind you.</td></tr>
+      <tr><td class="sc-t">4:14</td><td class="sc-who">Bibo</td><td>A giant what?</td></tr>
+      <tr><td class="sc-t">4:16</td><td class="sc-who">Grumbo</td><td>A giant with giant eyes, and a giant mouth, and giant knees!</td></tr>
+      <tr><td class="sc-t">4:23</td><td class="sc-who">Bibo</td><td>Hold on. Let me move the lantern.</td></tr>
+      <tr><td class="sc-t">4:29</td><td class="sc-who">Narrator</td><td>It turns out that very big shadows can come from very small frogs.</td></tr>
+      <tr><td class="sc-t">4:36</td><td class="sc-who">Grumbo</td><td>Oh! Hello, little fellow. You made yourself enormous.</td></tr>
+      <tr><td class="sc-t">4:58</td><td class="sc-who">Narrator</td><td>At the edge of the valley, there was a cave. And something inside it had a very loud voice.</td></tr>
+      <tr><td class="sc-t">5:08</td><td class="sc-who">Grumbo</td><td>Hello?</td></tr>
+      <tr><td class="sc-t">5:12</td><td class="sc-who">Grumbo</td><td>It said hello back! I&#x27;ll show it who&#x27;s big around here.</td></tr>
+      <tr><td class="sc-t">5:22</td><td class="sc-who">Grumbo</td><td>It&#x27;s bigger than me! It&#x27;s the biggest monster in the world!</td></tr>
+      <tr><td class="sc-t">5:26</td><td class="sc-who">Bibo</td><td>Watch this.</td></tr>
+      <tr><td class="sc-t">5:32</td><td class="sc-who">Grumbo</td><td>It squeaked?</td></tr>
+      <tr><td class="sc-t">5:34</td><td class="sc-who">Bibo</td><td>It only says what we say. Grumbo, the biggest monster in that cave was you.</td></tr>
+      <tr><td class="sc-t">5:38</td><td class="sc-who">Grumbo</td><td>Me? I&#x27;m the scary noise?</td></tr>
+      <tr><td class="sc-t">5:42</td><td class="sc-who">Bibo</td><td>Only when you shout. Try being gentle.</td></tr>
+      <tr><td class="sc-t">5:47</td><td class="sc-who">Grumbo</td><td>Hello, me.</td></tr>
+      <tr><td class="sc-t">5:51</td><td class="sc-who">Grumbo</td><td>Oh. I sound rather nice.</td></tr>
+      <tr><td class="sc-t">6:09</td><td class="sc-who">Grumbo</td><td>Listen. Somebody&#x27;s humming.</td></tr>
+      <tr><td class="sc-t">6:25</td><td class="sc-who">Narrator</td><td>Up on Moon Hill, somebody else was still awake.</td></tr>
+      <tr><td class="sc-t">6:31</td><td class="sc-who">Moon</td><td>Oh! Hello, little ones. You are up very late.</td></tr>
+      <tr><td class="sc-t">6:36</td><td class="sc-who">Bibo</td><td>Hello, Moon. Grumbo can&#x27;t sleep. He keeps hearing things.</td></tr>
+      <tr><td class="sc-t">6:40</td><td class="sc-who">Moon</td><td>I hear them too, every night. The drip of the leaves. The song of the reeds. The little frog, saying goodnight.</td></tr>
+      <tr><td class="sc-t">6:48</td><td class="sc-who">Grumbo</td><td>Aren&#x27;t you scared, all alone up here in the quiet?</td></tr>
+      <tr><td class="sc-t">6:53</td><td class="sc-who">Moon</td><td>The quiet isn&#x27;t empty, Grumbo. It&#x27;s full of friends.</td></tr>
+      <tr><td class="sc-t">7:04</td><td class="sc-who">Grumbo</td><td>But what if something happens while I&#x27;m asleep?</td></tr>
+      <tr><td class="sc-t">7:07</td><td class="sc-who">Moon</td><td>Then I will see it. I keep watch all night, so you don&#x27;t have to.</td></tr>
+      <tr><td class="sc-t">7:12</td><td class="sc-who">Grumbo</td><td>All night? You promise?</td></tr>
+      <tr><td class="sc-t">7:15</td><td class="sc-who">Moon</td><td>I promise. Close your eyes. I&#x27;m watching.</td></tr>
+      <tr><td class="sc-t">7:23</td><td class="sc-who">Grumbo</td><td>That is very, very nice of you.</td></tr>
+      <tr><td class="sc-t">7:28</td><td class="sc-who">Bibo</td><td>Not here, Grumbo! Your bed is down there!</td></tr>
+      <tr><td class="sc-t">7:33</td><td class="sc-who">Narrator</td><td>So they walked home together, while the Moon lit the way.</td></tr>
+      <tr><td class="sc-t">7:45</td><td class="sc-who">Grumbo</td><td>Goodnight, owl. Goodnight, frog. Goodnight, reeds. Goodnight, cave.</td></tr>
+      <tr><td class="sc-t">7:55</td><td class="sc-who">Bibo</td><td>There. All tucked in. And here&#x27;s Mister Buttons.</td></tr>
+      <tr><td class="sc-t">7:59</td><td class="sc-who">Grumbo</td><td>Don&#x27;t tell anyone about Mister Buttons.</td></tr>
+      <tr><td class="sc-t">8:02</td><td class="sc-who">Bibo</td><td>I won&#x27;t. Goodnight, Grumbo.</td></tr>
+      <tr><td class="sc-t">8:05</td><td class="sc-who">Grumbo</td><td>Goodnight, little cousin.</td></tr>
+      <tr><td class="sc-t">8:12</td><td class="sc-who">Moon</td><td>Sweet dreams, everyone.</td></tr>
+      <tr><td class="sc-t">8:14</td><td class="sc-who">Narrator</td><td>And the very quiet night wasn&#x27;t so quiet after all. It was full of friends, saying goodnight.</td></tr>
+      <tr><td class="sc-t">8:46</td><td class="sc-who">Narrator</td><td>In the morning, the Sun got up. Everybody got up.</td></tr>
+      <tr><td class="sc-t">8:52</td><td class="sc-who">Narrator</td><td>Everybody except one.</td></tr>
+      <tr><td class="sc-t">8:55</td><td class="sc-who">Bibo</td><td>Grumbo! It&#x27;s morning!</td></tr>
+      <tr><td class="sc-t">8:59</td><td class="sc-who">Narrator</td><td>Pip crowed. Momo roared. The Sun did his very biggest giggle. Nothing worked.</td></tr>
+      <tr><td class="sc-t">9:06</td><td class="sc-who">Bibo</td><td>Leave this to me.</td></tr>
+      <tr><td class="sc-t">9:12</td><td class="sc-who">Grumbo</td><td>Morning already? I didn&#x27;t hear a thing!</td></tr>
+      <tr><td class="sc-t">9:18</td><td class="sc-who">Narrator</td><td>Because sometimes, the bravest thing of all is closing your eyes.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="engine" class="section section-border">
+    <h2>How it is made</h2>
+    <p class="sec-sub">One HTML file. Every frame and every sound cue is code.</p>
+    <ul class="notes">
+      <li><b>Drawn live in WebGL2</b><p>Three.js geometry, toon shading, bloom and a filmic grade, all computed in the browser. No video file is downloaded &mdash; the film is played, not streamed.</p></li>
+      <li><b>A deterministic clock</b><p>Every frame is a pure function of film time, so the player can scrub to any moment and the same pose comes back.</p></li>
+      <li><b>Synthesised score &amp; foley</b><p>The drip, the creak, the reed whistle, the frog and the Moon&rsquo;s hum are all WebAudio &mdash; filtered noise and oscillators, ducked under speech.</p></li>
+      <li><b>Voice-driven mouths</b><p>The 77 voice lines carry their own loudness envelopes, so Grumbo&rsquo;s mouth and Bibo&rsquo;s squeak move with the recording.</p></li>
+    </ul>
+  </section>
+
+  <section id="license" class="section section-border">
+    <h2>Licensing</h2>
+    <p class="sec-sub">The engine is open source. The film is not.</p>
+    <ul class="notes">
+      <li><b>Code &mdash; MIT</b><p>The WebGL2 playback engine, rigging math, procedural sound synthesis and player in <code>grumbo.html</code> are released under the <a href="../bibos-very-small-roar/LICENSE">MIT License</a>.</p></li>
+      <li><b>Story, characters &amp; voices &mdash; All Rights Reserved</b><p>Grumbo, Bibo, the Moon, the Monster Valley world, the dialogue, the 77 voice lines and the TheKings Toons marks are &copy; 2026 TheKings Toons. See <a href="LICENSE-ASSETS.md">LICENSE-ASSETS.md</a>.</p></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Created &amp; directed by TheKings Toons &middot; Story, cast &amp; voices &copy; 2026 All Rights Reserved</div>
+    <nav aria-label="TheKings Toons elsewhere">
+      <a href="../">The Bibo Series</a>
+      <a href="grumbo.html">Play the film</a>
+      <a href="https://www.youtube.com/@thekingstoons" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/thekingstoons" target="_blank" rel="noopener">X</a>
+      <a href="https://github.com/thekingstoon/Bibo-series" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
